@@ -1,0 +1,16 @@
+test_boundary_weight_and_regular_lane (test_investigation.InvestigationTests) ... ok
+test_invalid_service_raises (test_investigation.InvestigationTests) ... ok
+test_invalid_weight_raises (test_investigation.InvestigationTests) ... ok
+test_quote_cache_hit_and_refresh (test_investigation.InvestigationTests) ... ok
+test_receipt_matches_confirmed_amount_before_tariff_change (test_investigation.InvestigationTests) ... ok
+test_rf01_reverse_order_collision (test_investigation.InvestigationTests) ... ok
+test_rf01_same_zone_and_weight_different_service (test_investigation.InvestigationTests) ... ok
+test_dispatch (test_smoke.RouteTests) ... ok
+test_express (test_smoke.RouteTests) ... ok
+test_receipt (test_smoke.RouteTests) ... ok
+test_standard (test_smoke.RouteTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK
