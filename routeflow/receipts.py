@@ -5,8 +5,12 @@ class ReceiptService:
 
     def receipt(self, number):
         item = self.store.get(number)
-        return {"number": number, "service": item.service,
-                "amount": self.quotes.quote(item.zone, item.weight, item.service)}
+        amount = (
+            item.amount
+            if item.amount is not None
+            else self.quotes.quote(item.zone, item.weight, item.service)
+        )
+        return {"number": number, "service": item.service, "amount": amount}
 
 class DispatchService:
     def lane(self, booking):

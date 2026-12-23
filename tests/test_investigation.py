@@ -48,3 +48,16 @@ class InvestigationTests(unittest.TestCase):
         order = self.app.bookings.confirm("north", 2, "standard")
         receipt = self.app.receipts.receipt(order["number"])
         self.assertEqual(receipt["amount"], order["amount"])
+
+    def test_receipt_amount_fixed_after_tariff_change(self):
+        order = self.app.bookings.confirm("north", 2, "standard")
+        self.assertEqual(order["amount"], 200)
+
+        self.app.tariffs.update("north", 150)
+        self.app.quotes.refresh()
+
+        receipt = self.app.receipts.receipt(order["number"])
+        self.assertEqual(receipt["amount"], 200)
+
+        new_order = self.app.bookings.confirm("north", 2, "standard")
+        self.assertEqual(new_order["amount"], 300)
